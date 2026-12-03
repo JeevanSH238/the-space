@@ -31,7 +31,7 @@
       ctx.lineWidth=g.w/.4; ctx.strokeStyle='rgba(225,230,240,'+(g.a*(1-morph*.35)+energy*.1)+')';
       if(k===0){ctx.strokeStyle='rgba(255,255,255,'+(.5+energy*.3)+')';}
       g.segs.forEach(function(s){ctx.beginPath();ctx.arc(0,0,rr,s[0]+rot,s[0]+rot+s[1]);ctx.stroke();});
-      if(k===0){ctx.lineWidth=1.2;ctx.strokeStyle='rgba(255,60,70,.55)';ctx.beginPath();ctx.arc(0,0,rr*1.06,rot*-1.4,rot*-1.4+1.6);ctx.stroke();}
+      if(k===0){ctx.lineWidth=1.2;ctx.strokeStyle='rgba(220,211,197,.55)';ctx.beginPath();ctx.arc(0,0,rr*1.06,rot*-1.4,rot*-1.4+1.6);ctx.stroke();}
     });
     ctx.lineWidth=1; LINES.forEach(function(l){var a=l[0]+t*.01,r1=R*l[1],r2=R*(l[1]+l[2]);ctx.strokeStyle='rgba(200,208,225,.09)';ctx.beginPath();ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);ctx.stroke();});
     ctx.restore();

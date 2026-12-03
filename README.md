@@ -3,7 +3,7 @@
 Your space for engineering resources, with ORBIT, the engineering guide.
 
 ## Files (all in the repository root)
-`index.html`, `ORBIT.html`, `orbit-core.js`, `orbit-voice.js`, `orbit-neural.js`, `orbit-vision.js`, `orbit-brain.js`, `orbit-chat.js`, `orbit-home.js`, `orbit-space.js`, `README.md`
+`index.html`, `ORBIT.html`, `orbit-core.js`, `orbit-voice.js`, `orbit-neural.js`, `orbit-vision.js`, `orbit-brain.js`, `orbit-chat.js`, `orbit-home.js`, `orbit-space.js`, `orbit-intro.js`, `README.md`
 Optional: `orbit-worker.js` (live AI). If a `.js` file is missing, ORBIT.html shows a red banner naming it.
 Delete the old `README-ORBIT-SETUP.txt` and `README-ORBIT.md` (their content is merged here).
 
@@ -15,6 +15,12 @@ Delete the old `README-ORBIT-SETUP.txt` and `README-ORBIT.md` (their content is 
 - **Neural Vision:** open palm 0.4 s = wake, fist = stop speaking, index finger = cursor, two-finger swipe = scroll/sections, pinch = send (ORBIT page).
 - **Talk mode (ORBIT page):** hands-free conversation; say "stop" to end.
 - **Quiet microphone:** Neural Voice keeps one listening session open and pauses itself after a few silent sessions. The start tone comes from the phone's speech recogniser and cannot be switched off by a web page, so the fewer restarts, the fewer tones.
+
+## Opening intro (orbit-intro.js)
+About 8.5 s of canvas animation (luminous arc and astronaut, ringed gas giant, black-hole vortex), then "THE SPACE / Resources from the galaxy". The soundtrack (jet-style swell, eerie voices, arrival boom) is synthesised in the browser, with no audio files. Phones only allow sound after a tap, so "Tap for sound" shows until the first touch. A small Skip button is included; the intro does not replay when you come back with the Back button, and reduced-motion settings get a short title only.
+
+## Palette
+Black, white, grey and beige/champagne only; no red anywhere.
 
 ## Spatial animation
 `orbit-space.js` draws a geodesic wireframe sphere with a star-dot globe (from the sphere reference) inside tilted HUD rings (from the ring reference). Scrolling rotates it, moves it across the screen and scatters it into particles and back, as in the reference video. Cards rise into place as you scroll. Reduced-motion settings get a still version.

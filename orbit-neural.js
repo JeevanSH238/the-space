@@ -18,22 +18,22 @@ window.NeuralCore=function(canvas,opts){
     var cx=W/2, cy=H/2, breathe=.025*Math.sin(t*1.4), radius=R*(.58+breathe+(listening?.13:0)+e*.09);
     ctx.clearRect(0,0,W,H);
     var g=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
-    g.addColorStop(0,"rgba(255,60,60,"+(.2+e*.25)+")"); g.addColorStop(.45,"rgba(255,30,39,"+(.07+e*.1)+")"); g.addColorStop(1,"rgba(255,30,39,0)");
+    g.addColorStop(0,"rgba(224,217,204,"+(.2+e*.25)+")"); g.addColorStop(.45,"rgba(208,197,179,"+(.07+e*.1)+")"); g.addColorStop(1,"rgba(208,197,179,0)");
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation="lighter";
-    ctx.lineWidth=1; ctx.strokeStyle="rgba(255,77,77,"+(.16+e*.2)+")"; ctx.beginPath(); ctx.arc(cx,cy,radius,0,6.2832); ctx.stroke();
+    ctx.lineWidth=1; ctx.strokeStyle="rgba(224,217,204,"+(.16+e*.2)+")"; ctx.beginPath(); ctx.arc(cx,cy,radius,0,6.2832); ctx.stroke();
     ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.beginPath(); ctx.arc(cx,cy,radius*.82,0,6.2832); ctx.stroke();
     var spin=t*(listening?.5:.22);
     for(var i=0;i<P.length;i++){
       var p=P[i], ang=p.a+spin*(p.s*4+.3), wob=Math.sin(ang*5+t*(speakingM?7:2)+p.ph)*(R*.03+e*R*.06);
       var rr=radius*(1+p.o)+wob, x=cx+Math.cos(ang)*rr, y=cy+Math.sin(ang)*rr;
-      ctx.fillStyle="rgba("+(i%7===0?"255,255,255":"255,"+(60+(i%5)*20)+","+(60+(i%4)*14))+","+(.45+.4*Math.sin(t*2+p.ph)*.5+e*.15)+")";
+      ctx.fillStyle="rgba("+(i%7===0?"255,255,255":(200+(i%5)*10)+","+(190+(i%5)*8)+","+(170+(i%4)*10))+","+(.45+.4*Math.sin(t*2+p.ph)*.5+e*.15)+")";
       ctx.beginPath(); ctx.arc(x,y,p.z*(1+e*.35),0,6.2832); ctx.fill();
     }
     for(var k=ripples.length-1;k>=0;k--){ var rp=ripples[k]; rp.r+=dt*R*1.1; rp.a-=dt*.9; if(rp.a<=0){ripples.splice(k,1);continue;}
-      ctx.strokeStyle="rgba(255,60,60,"+rp.a+")"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,radius+rp.r,0,6.2832); ctx.stroke(); }
+      ctx.strokeStyle="rgba(224,217,204,"+rp.a+")"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,radius+rp.r,0,6.2832); ctx.stroke(); }
     var cr=R*(.16+e*.05), cg=ctx.createRadialGradient(cx,cy,0,cx,cy,cr*2.2);
-    cg.addColorStop(0,"rgba(255,235,235,.95)"); cg.addColorStop(.25,"rgba(255,77,77,.85)"); cg.addColorStop(1,"rgba(255,30,39,0)");
+    cg.addColorStop(0,"rgba(247,246,243,.95)"); cg.addColorStop(.25,"rgba(224,217,204,.85)"); cg.addColorStop(1,"rgba(208,197,179,0)");
     ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,cr*2.2,0,6.2832); ctx.fill();
     ctx.globalCompositeOperation="source-over";
   }
