@@ -10,13 +10,8 @@ window.OrbitVoice=(function(){
   /* optional pre-recorded greeting.mp3 */
   /* To use a recorded greeting: upload greeting.mp3 next to index.html and set GREETING_FILE = "greeting.mp3" */
   var GREETING_FILE=""; hasAudio=!!GREETING_FILE;
-  try{ if(synth&&typeof SpeechSynthesisUtterance!=="undefined"){ var warm=new SpeechSynthesisUtterance(" "); warm.volume=0; synth.speak(warm); } }catch(e){}
   /* pre-warm: first touch anywhere unlocks speech + audio on mobile browsers */
-  function unlock(){
-    try{ if(synth&&typeof SpeechSynthesisUtterance!=="undefined"){var u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u);} }catch(e){}
-    ctx();
-    window.removeEventListener("pointerdown",unlock,true); window.removeEventListener("keydown",unlock,true);
-  }
+  function unlock(){ loadVoices(); ctx(); window.removeEventListener("pointerdown",unlock,true); window.removeEventListener("keydown",unlock,true); }
   window.addEventListener("pointerdown",unlock,true); window.addEventListener("keydown",unlock,true);
   function ctx(){ try{ if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext; if(AC)audioCtx=new AC();} if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume(); }catch(e){} return audioCtx; }
   var PREFER=[/google uk english male/i,/microsoft george/i,/^daniel/i,/microsoft (mark|guy|ryan|david)/i,/en-gb-x-(rjs|gbb|gbd)/i,/en-us-x-(iol|iom|tpd)/i,/david|alex|aaron|fred|thomas|oliver|arthur|james|male/i];
@@ -77,21 +72,28 @@ window.OrbitVoice=(function(){
     function viaTimer(){ var ms=TEXT.length*68/RATE; setSpeaking(true,{text:TEXT}); schedule(spans,ms,my,0,wordEvt); timers.push(setTimeout(fin,ms+450)); }
     function viaSynth(){
       if(!synth||typeof SpeechSynthesisUtterance==="undefined"){viaTimer();return;}
-      var u=new SpeechSynthesisUtterance(TEXT), v=voice(), started=false;
-      if(v)u.voice=v; u.lang=(v&&v.lang)||"en-US"; u.pitch=PITCH; u.rate=RATE; u.volume=1;
-      u.onstart=function(){ started=true; setSpeaking(true,{text:TEXT});
-        timers.push(setTimeout(function(){ if(!gotB&&my===token)schedule(spans,TEXT.length*68/RATE,my,0,wordEvt); },180)); };
-      u.onboundary=function(e){
-        if(my!==token||(e.name&&e.name!=="word"))return; gotB=true;
-        var acc=0,hit=spans.length-1; for(var i=0;i<spans.length;i++){acc+=spans[i].textContent.length+1; if(e.charIndex<acc){hit=i;break;}}
-        wordEvt(hit);
-      };
-      u.onend=fin;
-      u.onerror=function(){ if(my!==token)return; if(!started)viaTimer(); else fin(); };
-      try{synth.cancel();synth.resume&&synth.resume();}catch(e){}
-      timers.push(setTimeout(function(){ if(my!==token)return; try{synth.speak(u);}catch(e){viaTimer();} },40));
-      timers.push(setTimeout(function(){ if(!started&&my===token){try{synth.cancel();}catch(e){} viaTimer(); } },1300));
-      timers.push(setTimeout(fin,6500));
+      var started=false, tries=0;
+      function attempt(){
+        if(my!==token||started||finished)return; var id=++tries;
+        var u=new SpeechSynthesisUtterance(TEXT), v=voice();
+        if(v)u.voice=v; u.lang=(v&&v.lang)||"en-US"; u.pitch=PITCH; u.rate=RATE; u.volume=1;
+        u.onstart=function(){ if(my!==token||id!==tries)return; started=true; setSpeaking(true,{text:TEXT});
+          timers.push(setTimeout(function(){ if(!gotB&&my===token)schedule(spans,TEXT.length*68/RATE,my,0,wordEvt); },180)); };
+        u.onboundary=function(e){
+          if(my!==token||id!==tries||(e.name&&e.name!=="word"))return; gotB=true;
+          var acc=0,hit=spans.length-1; for(var i=0;i<spans.length;i++){acc+=spans[i].textContent.length+1; if(e.charIndex<acc){hit=i;break;}}
+          wordEvt(hit);
+        };
+        u.onend=function(){ if(id===tries&&started)fin(); };
+        u.onerror=function(){ if(my!==token||id!==tries)return; if(started)fin(); };
+        try{ if(synth.speaking||synth.pending)synth.cancel(); if(synth.paused)synth.resume(); synth.speak(u); }catch(e){}
+      }
+      /* speak inside the tap itself (mobile browsers only allow it there); if voices are not loaded yet, wait a moment so the deep voice is picked */
+      loadVoices();
+      if(voices.length)attempt(); else timers.push(setTimeout(attempt,350));
+      timers.push(setTimeout(function(){ if(!started&&my===token&&!finished){ try{synth.cancel();}catch(e){} attempt(); } },2600));
+      timers.push(setTimeout(function(){ if(!started&&my===token&&!finished){ try{synth.cancel();}catch(e){} viaTimer(); } },5200));
+      timers.push(setTimeout(fin,9000));
     }
     hum();
     if(hasAudio){

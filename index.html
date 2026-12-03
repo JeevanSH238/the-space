@@ -99,26 +99,6 @@ footer{padding:28px 0}.foot{display:flex;justify-content:space-between;align-ite
 @media(max-width:760px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-link:last-child{grid-column:span 2}}
 
 
-.branch-finder{margin-top:38px;padding:26px;border:1px solid var(--line);border-radius:18px;background:#0d0d0d}
-.finder-controls{display:grid;gap:14px;margin:18px 0}
-#branchSearch{width:100%;background:#050505;border:1px solid #444;color:#fff;padding:14px 16px;border-radius:10px;outline:none}
-#branchSearch:focus{border-color:#aaa;box-shadow:0 0 0 2px #333}
-.category-row{display:flex;gap:8px;flex-wrap:wrap}
-.category-chip{background:#111;color:#ddd;border:1px solid #393939;border-radius:999px;padding:8px 13px;cursor:pointer}
-.category-chip.active,.category-chip:hover{background:#fff;color:#000;border-color:#fff}
-.branch-picker-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.branch-choice{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;width:100%;height:100%;background:#111;color:#fff;border:1px solid #303030;border-radius:13px;padding:16px;cursor:pointer}
-.branch-choice:hover,.branch-choice:focus-visible{border-color:#aaa;outline:none}
-.branch-choice strong{font-size:15px;line-height:1.4}.branch-choice span{font-size:12px;color:#aaa}
-.resource-panel{margin-top:22px}.resource-panel h3{font-size:23px;margin:6px 0 10px}
-.selector-row{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
-.selector-row label{display:grid;gap:6px;color:#bbb;font-size:13px;min-width:160px}
-.selector-row select{background:#080808;color:#fff;border:1px solid #444;border-radius:9px;padding:10px}
-.resource-links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.resource-note{font-size:13px;color:#aaa;margin-top:12px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:600px){.branch-finder{padding:17px}.resource-links .btn{width:100%;text-align:center}.selector-row label{width:100%}}
-
 </style>
 
 <style>
@@ -210,13 +190,6 @@ details{border-radius:20px}
 footer{padding:40px 0 70px}
 .foot{padding:22px 28px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 
-.orbit-launch{background:linear-gradient(135deg,var(--ice),var(--lilac));border:1px solid rgba(255,255,255,.5);color:#07101f;box-shadow:0 14px 50px -10px rgba(255,107,107,.7)}
-.orbit-panel{background:rgba(14,18,30,.62);backdrop-filter:blur(36px) saturate(1.6);-webkit-backdrop-filter:blur(36px) saturate(1.6);border:1px solid var(--edge);border-radius:30px;box-shadow:var(--sh),0 60px 120px -40px #000}
-.orbit-head{background:transparent;border-color:var(--edge)}
-.orbit-msg.bot{background:rgba(255,255,255,.07);border-color:var(--edge)}
-.orbit-msg.user{background:linear-gradient(135deg,#f2e8e8,#f2e8e8)}
-.orbit-form{border-color:var(--edge)}.orbit-form input{background:rgba(255,255,255,.06);border-color:var(--edge)}
-.orbit-form button{background:linear-gradient(135deg,var(--ice),var(--lilac))}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 
 @media(max-width:900px){.hero .container{grid-template-columns:1fr}.hero .container>*,.hero .callout,.hero .stats,.hero .notice{grid-column:1;grid-row:auto}.hero .callout{margin-top:30px;transform:none}.hero .callout::after{display:none}}
@@ -224,9 +197,18 @@ footer{padding:40px 0 70px}
 @media(prefers-reduced-motion:reduce){.space-scene i,.space-scene b{transform:none!important}.card:hover,.quick-link:hover,.btn:hover{transform:none}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23ff1e27%27/%3E%3C/svg%3E">
+<style id="space-fx">
+#spaceFX{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.92}
+.sx-pre{opacity:0;transform:translateY(28px) scale(.98);filter:blur(6px)}
+.sx-in{opacity:1!important;transform:none!important;filter:none!important;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease!important}
+.voice-hit{outline:2px solid #ff4d4d;outline-offset:4px;animation:voiceHit 1.2s ease-in-out 2}
+@keyframes voiceHit{50%{box-shadow:0 0 0 8px rgba(255,60,70,.18),0 0 40px rgba(255,60,70,.45)}}
+@media(prefers-reduced-motion:reduce){.sx-pre{opacity:1;transform:none;filter:none}.voice-hit{animation:none}}
+</style>
 </head>
 <body>
 <div class="space-scene" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><b class="r1"></b><b class="r2"></b></div>
+<canvas id="spaceFX" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <div id="splash" aria-label="THE SPACE intro" role="status">
   <div class="splash-content">
@@ -299,7 +281,7 @@ footer{padding:40px 0 70px}
    <p class="ox-reveal">ORBIT is the guide built into THE SPACE. Get concepts explained step by step, plan projects, debug circuits and code, and prepare for internships, all in one calm workspace that you can type to, talk to, or even control with your hand.</p>
    <div class="ox-grid">
     <div class="ox-card ox-reveal"><span class="ox-ico" aria-hidden="true">💬</span><b>Ask anything</b><span>Electronics, embedded, programming, networks, projects and careers, explained clearly with examples.</span></div>
-    <div class="ox-card ox-reveal"><span class="ox-ico" aria-hidden="true">🎙️</span><b>Talk hands-free</b><span>Say "ORBIT" to wake it, or turn on Neural Voice and say "open projects" or "search java".</span></div>
+    <div class="ox-card ox-reveal"><span class="ox-ico" aria-hidden="true">🎙️</span><b>Talk hands-free</b><span>Say "ORBIT" to wake it, or turn on Neural Voice and say "open projects", "open NVIDIA" or "search java".</span></div>
     <div class="ox-card ox-reveal"><span class="ox-ico" aria-hidden="true">✋</span><b>Hand gestures</b><span>Hold an open palm to wake, make a fist to stop, point to click, swipe with two fingers. Your camera never leaves your device.</span></div>
     <div class="ox-card ox-reveal"><span class="ox-ico" aria-hidden="true">🧭</span><b>Guided by THE SPACE</b><span>Points you to the right academics, projects, industry and career resources on this site.</span></div>
    </div>
@@ -466,36 +448,6 @@ footer{padding:40px 0 70px}
     });
   });
 
-  const branchSearch = document.getElementById('branchSearch');
-  const yearFilter = document.getElementById('yearFilter');
-  const branchCards = Array.from(document.querySelectorAll('.branch-card'));
-  const branchCount = document.getElementById('branchCount');
-  if (branchSearch && yearFilter && branchCount) {
-    let activeBranch = 'all';
-    function filterBranches(){
-      const query = branchSearch.value.toLowerCase().trim();
-      const year = yearFilter.value;
-      let shown = 0;
-      branchCards.forEach(function(card){
-        const branchMatch = activeBranch === 'all' || card.dataset.branch === activeBranch;
-        const queryMatch = card.textContent.toLowerCase().includes(query);
-        const yearMatch = !year || (card.dataset.years || '').split(',').includes(year);
-        const visible = branchMatch && queryMatch && yearMatch;
-        card.classList.toggle('hidden', !visible);
-        if(visible) shown++;
-      });
-      branchCount.textContent = 'Showing ' + shown + ' branch guide' + (shown === 1 ? '' : 's') + '.';
-    }
-    branchSearch.addEventListener('input', filterBranches);
-    yearFilter.addEventListener('change', filterBranches);
-    document.querySelectorAll('#branchPills .pill').forEach(function(pill){
-      pill.addEventListener('click', function(){
-        document.querySelectorAll('#branchPills .pill').forEach(function(item){item.classList.remove('active');});
-        pill.classList.add('active'); activeBranch = pill.dataset.branch; filterBranches();
-      });
-    });
-  }
-
   const projectSearch = document.getElementById('projectSearch');
   const projectCards = Array.from(document.querySelectorAll('.project-card'));
   const projectCount = document.getElementById('projectCount');
@@ -530,64 +482,6 @@ footer{padding:40px 0 70px}
   projectSearch.addEventListener('input', filterProjects);
   filterProjects();
 })();
-
-// Searchable branch-wise lab resource directory.
-const labSearch = document.getElementById('labSearch');
-const labCards = [...document.querySelectorAll('.lab-branch-card')];
-const labCount = document.getElementById('labCount');
-function filterLabCards(){ const q=(labSearch?.value||'').trim().toLowerCase(); let shown=0; labCards.forEach(card=>{const match=card.textContent.toLowerCase().includes(q); card.hidden=!match; if(match) shown++;}); if(labCount) labCount.textContent=`Showing ${shown} of ${labCards.length} branch lab guides`; }
-labSearch?.addEventListener('input',filterLabCards);
-filterLabCards();
-
-// Academic branch finder: searchable list + discipline filters + year/semester selectors.
-(function(){
- const branches=[
-  ['Computer Science & Engineering','computing','CSE'],['Information Science & Engineering','computing','ISE'],['Artificial Intelligence & Machine Learning','computing','AI & ML'],['Artificial Intelligence & Data Science','computing','AI & DS'],['Computer Engineering','computing','Computer Engineering'],['Computer & Communication Engineering','computing','CCE'],['Computer Science & Technology','computing','CST'],['Robotics & Artificial Intelligence','computing','Robotics & AI'],
-  ['Electronics & Communication Engineering','electronics','ECE'],['Electronics & Telecommunication Engineering','electronics','ETE'],['Electronics Engineering (VLSI Design & Technology)','electronics','VLSI'],['Electronics & Computer Engineering','electronics','Electronics & Computer'],['Electronics & Instrumentation Engineering','electronics','E&I'],['Medical Electronics Engineering','electronics','Medical Electronics'],['Biomedical Engineering','electronics','Biomedical'],
-  ['Electrical & Electronics Engineering','electrical','EEE'],
-  ['Mechanical Engineering','mechanical','Mechanical'],['Automobile Engineering','mechanical','Automobile'],['Mechatronics Engineering','mechanical','Mechatronics'],['Industrial & Production Engineering','mechanical','I&P'],['Industrial Engineering & Management','mechanical','IEM'],['Manufacturing Science & Engineering','mechanical','Manufacturing'],['Automation & Robotics','mechanical','Automation & Robotics'],
-  ['Civil Engineering','civil','Civil'],['Construction Technology & Management','civil','CTM'],['Environmental Engineering','civil','Environmental'],['Mining Engineering','civil','Mining'],
-  ['Chemical Engineering','chemical','Chemical'],['Petrochemical Engineering','chemical','Petrochemical'],['Biotechnology','chemical','Biotechnology'],['Nanoscience & Technology','chemical','Nanoscience'],['Textile Technology','chemical','Textile'],['Silk Technology','chemical','Silk'],['Ceramics & Cement Technology','chemical','Ceramics & Cement'],
-  ['Aeronautical Engineering','other','Aeronautical'],['Aerospace Engineering','other','Aerospace'],['Agricultural Engineering','other','Agricultural'],['Marine Engineering','other','Marine'],['Industrial Internet of Things','other','Industrial IoT'],['Agricultural & Smart Agritech','other','Smart Agritech'],['Chemical / interdisciplinary programmes','other','Interdisciplinary']
- ];
- const grid=document.getElementById('branchPickerGrid'), search=document.getElementById('branchSearch'), count=document.getElementById('branchResultCount');
- if(!grid||!search)return;
- let category='all', chosen=null;
- function render(){
-  const q=search.value.trim().toLowerCase();
-  const visible=branches.filter(b=>(category==='all'||b[1]===category)&&(!q||b.join(' ').toLowerCase().includes(q)));
-  grid.innerHTML=visible.map((b,i)=>`<article class="card"><button type="button" class="branch-choice" data-name="${b[0].replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" data-code="${b[2].replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"><span>${b[2]}</span><strong>${b[0]}</strong><span>Choose branch ↗</span></button></article>`).join('');
-  count.textContent=`Showing ${visible.length} branch ${visible.length===1?'option':'options'}. Search or choose a discipline to narrow the list.`;
- }
- document.getElementById('branchCategories').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-category]');if(!btn)return;
-  category=btn.dataset.category;
-  document.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('active',x===btn));render();
- });
- search.addEventListener('input',render);
- grid.addEventListener('click',e=>{
-  const btn=e.target.closest('.branch-choice');if(!btn)return;
-  chosen=btn.dataset.name;
-  document.getElementById('selectedBranchTitle').textContent=chosen;
-  document.getElementById('selectedBranchPanel').hidden=false;
-  updateSemester();document.getElementById('selectedBranchPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
- });
- function updateSemester(){
-  const y=Number(document.getElementById('academicYear').value), sem=Number(document.getElementById('academicSemester').value);
-  document.getElementById('semesterNote').textContent=`Selected: ${chosen||'No branch selected'} · ${['','First','Second','Third','Fourth'][y]} year · Semester ${sem}.`;
-  document.getElementById('resourceSelectionSummary').textContent=`Your selection: ${chosen||'Choose a branch'} · ${['','First','Second','Third','Fourth'][y]} year · Semester ${sem}. Use the official pages below to find materials matching this branch, scheme and semester; available documents vary by course.`;
- }
- document.getElementById('academicYear').addEventListener('change',()=>{
-  const y=Number(document.getElementById('academicYear').value);
-  document.getElementById('academicSemester').value=String(y*2-1);updateSemester();
- });
- document.getElementById('academicSemester').addEventListener('change',()=>{
-  const sem=Number(document.getElementById('academicSemester').value);
-  document.getElementById('academicYear').value=String(Math.ceil(sem/2));updateSemester();
- });
- render();
-})();
-
 
 // Global search: full project cards are shown for project queries; resource cards retain readable summaries.
 (function(){
@@ -754,6 +648,7 @@ filterLabCards();
 <script src="orbit-voice.js"></script>
 <script src="orbit-neural.js"></script>
 <script src="orbit-vision.js"></script>
+<script src="orbit-space.js"></script>
 <script src="orbit-home.js"></script>
 <script>(function(){var need=["OrbitCore","OrbitVoice","NeuralCore","OrbitVision"],miss=need.filter(function(n){return !window[n];});if(miss.length){var d=document.createElement("div");d.setAttribute("role","alert");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:100000;padding:14px;background:#2a0507;color:#fff;font:600 13px system-ui,sans-serif;text-align:center";d.textContent="ORBIT could not load: missing "+miss.join(", ")+". Upload every .js file to the repository root next to this page.";document.body.appendChild(d);}})();</script>
 
