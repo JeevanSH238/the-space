@@ -1,0 +1,12 @@
+name = "the-space-api"
+compatibility_date = "2026-12-04"
+
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-PRODUCTION-DOMAIN.example"
+OPENAI_MODEL = "gpt-4o-mini"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+binding = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }

@@ -1,33 +1,62 @@
 # THE SPACE
 
-Your space for engineering resources, with ORBIT, the engineering guide.
+THE SPACE is a static engineering-resource site with the ORBIT assistant. This repository preserves the existing site, resources, Orbit modules and page structure while adding a cinematic intro, safer DOM handling, deployment security headers, an optional same-origin AI proxy, and automated security checks.
 
-## Files (all in the repository root)
-`index.html`, `ORBIT.html`, `orbit-core.js`, `orbit-voice.js`, `orbit-neural.js`, `orbit-vision.js`, `orbit-brain.js`, `orbit-chat.js`, `orbit-home.js`, `orbit-space.js`, `orbit-intro.js`, `README.md`
-Optional: `orbit-worker.js` (live AI). If a `.js` file is missing, ORBIT.html shows a red banner naming it.
-Delete the old `README-ORBIT-SETUP.txt` and `README-ORBIT.md` (their content is merged here).
+## Intro experience
 
-## How it connects (OrbitCore event bus)
-"Ask ORBIT" / the core / the orb / saying "ORBIT" / holding an open palm emit `orbit:wake` -> deep voice greets with word-by-word text -> the core pulses on every word -> the ORBIT page opens. Voice commands and ORBIT answers emit `orbit:navigate`.
+The opening now uses the two supplied photographs (`assets/earth-night.jpg` and `assets/cloud-horizon.jpg`) as one continuous slow camera move/cross-dissolve. The title **THE SPACE** and homepage tagline **One space. More possibilities.** remain unchanged. A soft synthesized breeze is attempted automatically. Browsers and operating systems can block audio autoplay; when blocked, the animation still runs silently and does not show a tap/skip prompt. This is a browser policy and cannot be overridden by website code. The intro respects reduced-motion preferences.
 
-## Controls
-- **Neural Voice (home):** say "ORBIT" to wake. Say "open projects", "open academics", "show beginner projects", "open NVIDIA" (opens that resource), "open CSE", "search java", "scroll down/up", "go home", "clear search", "stop". Anything else is searched across all resources on the site.
-- **Neural Vision:** open palm 0.4 s = wake, fist = stop speaking, index finger = cursor, two-finger swipe = scroll/sections, pinch = send (ORBIT page).
-- **Talk mode (ORBIT page):** hands-free conversation; say "stop" to end.
-- **Quiet microphone:** Neural Voice keeps one listening session open and pauses itself after a few silent sessions. The start tone comes from the phone's speech recogniser and cannot be switched off by a web page, so the fewer restarts, the fewer tones.
+## Hosting choices
 
-## Opening intro (orbit-intro.js)
-About 8.5 s of canvas animation (luminous arc and astronaut, ringed gas giant, black-hole vortex), then "THE SPACE / Resources from the galaxy". The soundtrack (jet-style swell, eerie voices, arrival boom) is synthesised in the browser, with no audio files. Phones only allow sound after a tap, so "Tap for sound" shows until the first touch. A small Skip button is included; the intro does not replay when you come back with the Back button, and reduced-motion settings get a short title only.
+### GitHub Pages (static-only)
 
-## Palette
-Black, white, grey and beige/champagne only; no red anywhere.
+1. Upload the repository contents to the GitHub repository root.
+2. Enable **Settings → Pages → Deploy from a branch**, select `main` and `/ (root)`.
+3. The static site and built-in ORBIT knowledge work. GitHub Pages does **not** execute `functions/api/orbit.js` and does not support custom response headers from `_headers`; the AI proxy and server-enforced headers therefore require an edge host.
 
-## Spatial animation
-`orbit-space.js` draws a geodesic wireframe sphere with a star-dot globe (from the sphere reference) inside tilted HUD rings (from the ring reference). Scrolling rotates it, moves it across the screen and scatters it into particles and back, as in the reference video. Cards rise into place as you scroll. Reduced-motion settings get a still version.
+### Recommended: Cloudflare Pages (headers + backend)
 
-## Privacy and security
-Nothing is stored (no localStorage, sessionStorage or cookies); camera frames and audio are not saved or sent by this code. Answers are rendered with safe DOM methods (no raw HTML). A Content-Security-Policy limits scripts and connections. Gesture mode loads MediaPipe from cdn.jsdelivr.net and its hand model from storage.googleapis.com. Never put an API key in any file.
+1. Import this GitHub repository into Cloudflare Pages.
+2. Set framework preset to **None**, build command empty, output directory `/` (or `.` if required by the dashboard).
+3. Keep `functions/api/orbit.js` in the repository. Cloudflare Pages automatically deploys it as `/api/orbit`.
+4. In Pages → Settings → Environment variables, set `ALLOWED_ORIGIN` to the exact production origin, e.g. `https://your-site.pages.dev` (no trailing slash). Add `OPENAI_API_KEY` as an encrypted **secret**, not a plain variable. Optionally set `OPENAI_MODEL`.
+5. Configure the `RATE_LIMITER` binding using the rate-limit definition in `wrangler.toml` (namespace ID must be provisioned for your Cloudflare account). Confirm it is available to the Pages Function before launch.
+6. `_headers` applies security response headers on Cloudflare Pages. `wrangler.toml` contains the rate-limit binding example.
 
-## Optional
-- Recorded greeting: upload `greeting.mp3` and set `var GREETING_FILE = "greeting.mp3";` in `orbit-voice.js`.
-- Live AI: deploy `orbit-worker.js` as a Cloudflare Worker and paste its https URL into `var ORBIT_API = "";` in `orbit-chat.js`.
+### Vercel
+
+`vercel.json` applies the response headers. The included `functions/api/orbit.js` is a Cloudflare Pages Function, not a Vercel function; adapt it to a Vercel Node/Edge function before expecting `/api/orbit` to work there. Do not deploy the Cloudflare function as-is on Vercel.
+
+## Secrets
+
+- Never commit `.env`, `.dev.vars`, provider keys, tokens, or credentials.
+- Configure `OPENAI_API_KEY` in the hosting provider's encrypted secret store.
+- `.env.example` contains placeholders only. `.gitignore` excludes real environment files.
+- If a real key was ever committed, revoke/rotate it immediately; deleting the latest copy does not remove it from Git history.
+
+## Security behavior and limitations
+
+- Frontend API requests use only the same-origin `/api/orbit` route. No provider key is shipped to the browser.
+- The API accepts only the exact `ALLOWED_ORIGIN`, validates JSON/message roles/lengths, limits the message count and request size, avoids logging user prompts, and returns no-store JSON. A Cloudflare rate-limit binding is included as a deployment requirement.
+- No user login, account system, database, or persistent user-data mutation exists in this codebase. Therefore password hashing, session cookies, RBAC/IDOR controls, database query parameterization, and CSRF tokens are not implemented; they become mandatory if those features are introduced. The current AI endpoint is stateless and uses strict Origin validation.
+- `script-src` disallows inline JavaScript; inline styles remain allowed because the existing UI uses extensive inline style attributes and dynamically assigned style properties. For a fully nonce/hash-based strict `style-src`, those styles must first be migrated to external CSS/classes.
+- GitHub Pages cannot enforce `_headers`, server-side rate limits, CORS, or secrets. Use Cloudflare Pages or another backend-capable host for enterprise deployment.
+- The CSP allows the existing MediaPipe CDN/model hosts required by ORBIT. Review and narrow third-party hosts whenever dependencies change.
+
+## Security checks
+
+Run with Node.js 20+:
+
+```sh
+npm run test:security
+```
+
+The tests check for committed-looking provider keys, dangerous HTML/JS sinks, required header configuration, disallowed origins, invalid message roles, unsupported methods and missing backend secrets. CI runs these tests and `npm audit` on pushes and pull requests.
+
+## GitHub repository hardening checklist
+
+1. Repository → **Settings → Security → Code security and analysis**: enable Dependabot alerts, Dependabot security updates, secret scanning, and push protection where available.
+2. Protect `main`: require pull requests, require the Security checks workflow, dismiss stale approvals, and restrict force pushes/deletions.
+3. Review secret-scanning alerts immediately; rotate exposed credentials and remove them from history where appropriate.
+4. Keep dependencies and GitHub Actions updated; pin third-party actions to full commit SHAs for a stricter supply-chain policy.
+5. Review CSP, CORS allowlist, external scripts and permissions before each production release.
