@@ -1,6 +1,0 @@
-{
-  "name": "the-space-security-checks",
-  "private": true,
-  "type": "module",
-  "scripts": { "test:security": "node --test tests/security.test.mjs" }
-}
