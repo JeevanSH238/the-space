@@ -1,18 +1,18 @@
 /* orbit-chat.js · ORBIT workspace (chat page). Connects UI + voice + vision + brain through OrbitCore.
    Privacy: nothing typed, spoken or seen is stored (no localStorage / sessionStorage / cookies) or sent anywhere
-   except to the same-origin backend route when deployed. */
+   except to your own ORBIT_API Worker if you choose to configure one. */
 (function(){
 "use strict";
 var C=OrbitCore, V=OrbitVoice;
-/* Live AI is enabled only through a same-origin backend route. Never place provider keys here. */
-var ORBIT_API="/api/orbit";
+/* ===== CONFIG: paste your Cloudflare Worker URL (https://...) to enable live AI. Leave empty for built-in knowledge. ===== */
+var ORBIT_API="";
 var MAX_LEN=1000;
 var $=function(id){return document.getElementById(id);};
 var els={welcome:$("welcome"),messages:$("messages"),form:$("chatForm"),q:$("question"),send:$("sendBtn"),mic:$("orbitMic"),talk:$("orbitTalk"),
   gest:$("orbitGesture"),speak:$("orbitSpeak"),toast:$("toast"),status:$("statusText"),intro:$("intro"),introLine:$("introLine"),
   introBtn:$("introBtn"),introSkip:$("introSkip"),topVision:$("topVision")};
 var history=[], busy=false, speakOn=false, talkMode=false, talkRec=null, listening=false, dictRec=null, toastT;
-var API=ORBIT_API;
+var API=/^https:\/\//i.test(ORBIT_API)?ORBIT_API:"";
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 /* ---------- safe DOM helpers (no innerHTML with dynamic strings anywhere) ---------- */

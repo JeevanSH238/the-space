@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://*.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta charset="UTF-8">
@@ -202,23 +203,21 @@ body.intro-lock{overflow:hidden}
 .intro-title p{margin-top:20px;font-size:clamp(11px,3vw,17px);letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:#cdbfa5;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease .9s,transform 1.2s ease .9s}
 #introFX.title .intro-title h2{letter-spacing:.28em;margin-right:-.28em;opacity:1;filter:none;transform:none}
 #introFX.title .intro-title p{opacity:1;transform:none}
-.intro-scene{position:absolute;inset:0;overflow:hidden;background:#020611}
-.intro-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity;filter:saturate(1.08) contrast(1.04)}
-.intro-scene .earth{animation:earthDrift 5.2s cubic-bezier(.2,.55,.25,1) both}
-.intro-scene .clouds{opacity:0;animation:cloudReveal 5.2s ease-in-out both}
-.intro-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 45%,rgba(0,0,0,.45));pointer-events:none}
-@keyframes earthDrift{0%{transform:scale(1.12) translate3d(1.5%,1%,0);opacity:1}100%{transform:scale(1.02) translate3d(-1%,0,0);opacity:.18}}
-@keyframes cloudReveal{0%,34%{opacity:0;transform:scale(1.1)}52%{opacity:.3}100%{opacity:1;transform:scale(1.015)}}
-@media(prefers-reduced-motion:reduce){.intro-scene img{animation:none!important}.intro-scene .earth{opacity:0}.intro-scene .clouds{opacity:1}}
+.intro-skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#d9d2c4;border-radius:999px;padding:7px 14px;font:12px/1 inherit;letter-spacing:.08em;cursor:pointer;opacity:.7}
+.intro-sound{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#a9a294;animation:introPulse 2s ease-in-out infinite;pointer-events:none}
+.intro-sound.off{display:none}
+@keyframes introPulse{50%{opacity:.35}}
 </style>
 <noscript><style>#introFX{display:none}body.intro-lock{overflow:auto}</style></noscript>
 </head>
 <body class="intro-lock">
 <div id="introFX" role="dialog" aria-modal="true" aria-label="THE SPACE intro">
-  <div class="intro-scene" aria-hidden="true"><img class="earth" src="assets/earth-night.jpg" alt=""><img class="clouds" src="assets/cloud-horizon.jpg" alt=""></div>
-  <div class="intro-title"><h2>THE SPACE</h2><p>One space. More possibilities.</p></div>
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="intro-title"><h2>THE SPACE</h2><p>Resources from the galaxy</p></div>
+  <button class="intro-skip" type="button">Skip</button>
+  <span class="intro-sound" aria-hidden="true">Tap for sound</span>
 </div>
-
+<script>setTimeout(function(){var e=document.getElementById('introFX');if(e){e.classList.add('out');document.body.classList.remove('intro-lock');}},14000);</script>
 <div class="space-scene" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><b class="r1"></b><b class="r2"></b></div>
 <canvas id="spaceFX" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
@@ -432,9 +431,122 @@ body.intro-lock{overflow:hidden}
 </main>
 
 <footer><div class="container foot"><div><strong>THE SPACE</strong><p>Your Space for Engineering Resources</p></div><p>Independent student project · Built for learning</p><p><strong>FOUNDER: JEEVAN</strong></p><a class="textlink" href="#home">Back to top ↑</a></div></footer>
-<script src="site.js" defer></script>
+<script>
+(function(){
 
-<script src="site-effects.js" defer></script>
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+
+  const projectSearch = document.getElementById('projectSearch');
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+  const projectCount = document.getElementById('projectCount');
+  const projectNoResults = document.getElementById('projectNoResults');
+  const levelButtons = Array.from(document.querySelectorAll('.level-btn'));
+  let selectedProjectLevel = 'all';
+  function filterProjects(){
+    const query = (projectSearch.value || '').toLowerCase().trim();
+    let shown = 0;
+    projectCards.forEach(function(card){
+      const matchesQuery = card.textContent.toLowerCase().includes(query);
+      const matchesLevel = selectedProjectLevel === 'all' || card.dataset.level === selectedProjectLevel;
+      const visible = matchesQuery && matchesLevel;
+      card.classList.toggle('hidden', !visible);
+      if(visible) shown++;
+    });
+    const label = selectedProjectLevel === 'all' ? 'all levels' : selectedProjectLevel.charAt(0).toUpperCase() + selectedProjectLevel.slice(1) + ' level';
+    projectCount.textContent = 'Showing ' + shown + ' project' + (shown === 1 ? '' : 's') + ' for ' + label + '.';
+    if (projectNoResults) projectNoResults.hidden = shown !== 0;
+  }
+  levelButtons.forEach(function(button){
+    button.addEventListener('click', function(){
+      selectedProjectLevel = button.dataset.level || 'all';
+      levelButtons.forEach(function(item){
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      filterProjects();
+    });
+  });
+  projectSearch.addEventListener('input', filterProjects);
+  filterProjects();
+})();
+
+// Global search: full project cards are shown for project queries; resource cards retain readable summaries.
+(function(){
+ const input=document.getElementById('globalResourceSearch');
+ const clear=document.getElementById('globalSearchClear');
+ const output=document.getElementById('globalSearchResults');
+ if(!input||!output)return;
+ const candidates=[...document.querySelectorAll('main article.card, main a.quick-link')].filter(el=>!el.closest('#globalSearchResults'));
+ const entries=candidates.map(el=>({el,title:(el.querySelector('h3,h2,strong')?.textContent||el.textContent).trim().split('\n')[0].slice(0,150),text:el.innerText||el.textContent,links:[...el.querySelectorAll('a[href]')].map(a=>({label:a.textContent.trim()||a.href,href:a.href})),isProject:el.classList.contains('project-card'),level:el.dataset.level||'beginner'}));
+ function safeURL(raw){try{const u=new URL(raw,location.href);return u.protocol==='https:'?u.href:null;}catch{return null;}}
+ function appendFullProject(project,container){
+  const clone=project.el.cloneNode(true);clone.classList.remove('hidden');clone.classList.add('global-result-project');clone.removeAttribute('id');
+  clone.querySelectorAll('script,button,input,select,textarea').forEach(n=>n.remove());
+  clone.querySelectorAll('a[href]').forEach(a=>{const valid=safeURL(a.href);if(!valid){a.replaceWith(document.createTextNode(a.textContent));return;}a.href=valid;a.target='_blank';a.rel='noopener noreferrer';});
+  container.append(clone);
+ }
+ function render(){
+  const raw=input.value.trim(),q=raw.toLowerCase();output.innerHTML='';if(!q)return;
+  const terms=q.split(/\s+/).filter(Boolean);
+  const isProjectQuery=/^projects?$/.test(q)||q==='all projects'||q==='project ideas';
+  const matched=entries.filter(e=>{
+   if(isProjectQuery)return e.isProject;
+   const hay=(e.title+' '+e.text+' '+e.links.map(l=>l.label+' '+l.href).join(' ')).toLowerCase();
+   return terms.every(t=>hay.includes(t));
+  });
+  const panel=document.createElement('section');panel.className='global-results-panel';
+  const top=document.createElement('div');top.className='global-results-top';
+  const heading=document.createElement('h2');heading.textContent=matched.length?(isProjectQuery?'All THE SPACE projects':`Resources matching “${raw}”`):'No exact matches found';heading.style.margin='0';
+  const count=document.createElement('span');count.textContent=`${matched.length} result${matched.length===1?'':'s'}`;top.append(heading,count);panel.append(top);
+  if(!matched.length){const p=document.createElement('p');p.textContent='Try a broader keyword such as ECE, electronics, programming, projects, courses, careers, or internship. Search covers information already included on THE SPACE.';panel.append(p);}
+  else if(isProjectQuery){
+   const names={beginner:'Beginner projects',intermediate:'Intermediate projects',advanced:'Advanced projects'};
+   ['beginner','intermediate','advanced'].forEach(level=>{const group=matched.filter(e=>e.isProject&&e.level===level);if(!group.length)return;const h=document.createElement('h3');h.className='global-results-level';h.textContent=`${names[level]} · ${group.length}`;panel.append(h);const grid=document.createElement('div');grid.className='global-project-group';group.forEach(e=>appendFullProject(e,grid));panel.append(grid);});
+  } else {
+   const projectMatches=matched.filter(e=>e.isProject),otherMatches=matched.filter(e=>!e.isProject);
+   if(projectMatches.length){const h=document.createElement('h3');h.className='global-results-level';h.textContent=`Matching projects · ${projectMatches.length}`;panel.append(h);const grid=document.createElement('div');grid.className='global-project-group';projectMatches.forEach(e=>appendFullProject(e,grid));panel.append(grid);}
+   if(otherMatches.length){const h=document.createElement('h3');h.className='global-results-level';h.textContent=`Other resources · ${otherMatches.length}`;panel.append(h);const grid=document.createElement('div');grid.className='global-result-grid';otherMatches.slice(0,60).forEach(e=>{const card=document.createElement('article');card.className='global-result-card';const h=document.createElement('h3');h.textContent=e.title||'Resource';card.append(h);const desc=document.createElement('p');desc.textContent=(e.text||'').replace(/\s+/g,' ').trim().slice(0,520)+((e.text||'').length>520?'…':'');card.append(desc);const valid=e.links.map(l=>({...l,href:safeURL(l.href)})).filter(l=>l.href);valid.slice(0,5).forEach(l=>{const a=document.createElement('a');a.href=l.href;a.textContent=l.label+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.style.display='inline-block';a.style.margin='8px 10px 0 0';card.append(a);});if(!valid.length){const p=document.createElement('p');p.className='global-search-hint';p.textContent='Information card; no direct external link is attached.';card.append(p);}grid.append(card);});panel.append(grid);}
+  }
+  output.append(panel);
+ }
+ input.addEventListener('input',render);clear.addEventListener('click',()=>{input.value='';output.innerHTML='';input.focus();});input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';output.innerHTML='';}});
+})();
+
+
+
+</script>
+
+<script>
+(function(){
+ var root=document.documentElement,hd=document.querySelector('header');
+ addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>12)},{passive:true});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ var raf=0,ev;
+ addEventListener('pointermove',function(e){ev=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;
+  root.style.setProperty('--px',(ev.clientX/innerWidth-.5).toFixed(3));
+  root.style.setProperty('--py',(ev.clientY/innerHeight-.5).toFixed(3));
+  var t=ev.target.closest&&ev.target.closest('.card,.quick-link,.callout,.stat,.global-result-card');
+  if(!t)return;
+  var r=t.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height,k=t.matches('.hero .callout')?10:5;
+  t.style.setProperty('--mx',(x*100)+'%');t.style.setProperty('--my',(y*100)+'%');
+  t.style.setProperty('--tx',((x-.5)*k).toFixed(2));t.style.setProperty('--ty',((.5-y)*k).toFixed(2));
+ })},{passive:true});
+ document.addEventListener('pointerout',function(e){var t=e.target.closest&&e.target.closest('.card,.quick-link,.callout');
+  if(t&&!t.contains(e.relatedTarget)){t.style.removeProperty('--tx');t.style.removeProperty('--ty');}});
+})();
+</script>
 
 
 <style>
@@ -538,7 +650,7 @@ body.intro-lock{overflow:hidden}
 <script src="orbit-vision.js"></script>
 <script src="orbit-space.js"></script>
 <script src="orbit-home.js"></script>
-<script src="site-check.js" defer></script>
+<script>(function(){var need=["OrbitCore","OrbitVoice","NeuralCore","OrbitVision"],miss=need.filter(function(n){return !window[n];});if(miss.length){var d=document.createElement("div");d.setAttribute("role","alert");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:100000;padding:14px;background:#1d1912;color:#fff;font:600 13px system-ui,sans-serif;text-align:center";d.textContent="ORBIT could not load: missing "+miss.join(", ")+". Upload every .js file to the repository root next to this page.";document.body.appendChild(d);}})();</script>
 
 </body>
 </html>
