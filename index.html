@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://*.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<link rel="stylesheet" href="assets/css/site-index.css">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta charset="UTF-8">
@@ -9,215 +10,34 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="THE SPACE — curated engineering resources, practical projects and student opportunities with a focus on official sources and online safety.">
 <title>THE SPACE — Engineering Resources</title>
-<style>
-:root{--bg:#080808;--ink:#f7f7f7;--muted:#b4b4b4;--line:#292929;--soft:#141414;--black:#000;--radius:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-button,a{ -webkit-tap-highlight-color:transparent }
-.container{width:min(1120px,92%);margin-inline:auto}
-.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:10px;top:10px;background:#fff;padding:10px;z-index:10000}
-header{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.navbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-size:20px;font-weight:800;letter-spacing:1px}.brand small{display:block;font-size:9px;letter-spacing:1.3px;color:var(--muted);font-weight:500}
-.navlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#c8c8c8}
-.navlinks a:hover,.textlink:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.orbit-nav-link{background:#d0c5b3;color:#fff!important;padding:9px 13px;border-radius:999px;font-weight:800}.orbit-nav-link:hover{background:#c1b299;text-decoration:none!important}
-.menu-btn{display:none;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:8px 10px}
-.hero{padding:76px 0 62px;border-bottom:1px solid var(--line)}
-.eyebrow,.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:30px;padding:5px 10px;font-size:10px;color:#ddd;letter-spacing:.5px}
-.hero h1{font-size:clamp(40px,8vw,78px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
-.hero p{max-width:690px;color:var(--muted);font-size:16px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #eee;border-radius:8px;padding:11px 16px;font-size:12px;font-weight:700;cursor:pointer}
-.btn.primary{background:#f5f5f5;color:#080808}.btn.secondary{background:#080808;color:#fff;border-color:#555}.btn:hover{opacity:.8}
-.notice{font-size:11px!important;margin-top:22px;color:#aaa!important}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:680px}
-.stat{border-top:1px solid var(--line);padding-top:12px}.stat strong{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
-.section{padding:60px 0;border-bottom:1px solid var(--line)}
-.heading{margin-bottom:25px}.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#aaa}
-.heading h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1px;line-height:1.2;margin:7px 0}
-.heading p{font-size:14px;color:var(--muted);max-width:700px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:#0e0e0e}
-.card:hover{border-color:#777;background:#111}
-.card h3{font-size:16px;line-height:1.35;margin:12px 0 8px}
-.card p{font-size:13px;color:var(--muted);margin-bottom:12px}
-.card ul{padding-left:17px;font-size:12px;margin:0 0 13px}.card li{margin:4px 0}
-.card .tag{font-size:9px}.textlink{font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:auto;padding-top:8px}
-.card .meta{font-size:11px;border-top:1px solid var(--line);padding-top:11px;margin-top:auto;width:100%;color:#777}
-.callout{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);margin-top:20px}
-.callout h3{font-size:16px;margin-bottom:7px}.callout p{font-size:13px;color:var(--muted)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.tools input,.tools select{border:1px solid #383838;border-radius:8px;padding:11px 12px;background:#111;color:#fff;min-width:0}
-.tools input{flex:1;min-width:180px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.pill{border:1px solid var(--line);border-radius:25px;padding:7px 11px;background:#111;color:#eee;font-size:11px;cursor:pointer}
-.pill.active{background:#f5f5f5;color:#080808;border-color:#f5f5f5}
-.result-count{font-size:11px;color:var(--muted);margin-bottom:12px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:15px}
-.step{border-top:2px solid #eee;padding-top:12px}.step strong{font-size:13px}.step p{font-size:12px;color:var(--muted);margin-top:6px}
-.status{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.5px;border:1px solid #ddd;border-radius:5px;padding:3px 6px;margin-bottom:7px}
-.status.verify{background:#191919;color:#ddd}
-details{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
-summary{font-size:13px;font-weight:700;cursor:pointer}
-details p{font-size:12px;color:var(--muted);margin-top:10px}
-.feedback-form{display:grid;gap:12px;max-width:650px}
-.feedback-form label{font-size:12px;font-weight:700}
-.feedback-form input,.feedback-form select,.feedback-form textarea{display:block;width:100%;border:1px solid #383838;border-radius:8px;padding:11px;margin-top:5px;background:#111;color:#fff}
-.feedback-form textarea{min-height:110px;resize:vertical}
-.form-help{font-size:11px;color:var(--muted)}
-footer{padding:28px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.foot p{font-size:11px;color:var(--muted)}
-.level-picker{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}.level-btn{border:1px solid #444;background:#111;color:#eee;border-radius:999px;padding:11px 18px;font:inherit;font-size:13px;cursor:pointer}.level-btn:hover,.level-btn:focus-visible{border-color:#aaa;outline:2px solid #777;outline-offset:2px}.level-btn.active{background:#f2f2f2;color:#080808;border-color:#f2f2f2;font-weight:800}
-.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,1fr)}.navbar{min-height:65px}.navlinks{gap:10px}}
-@media(max-width:600px){.menu-btn{display:block}.navbar{flex-wrap:wrap;padding:12px 0}.navlinks{display:none;width:100%;padding:8px 0 12px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.grid,.steps{grid-template-columns:1fr}.hero{padding:56px 0 45px}.hero h1{letter-spacing:-2px}.section{padding:45px 0}.stats{gap:8px}.stat strong{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-
-.quick-access{padding:28px 0 8px;background:#080808;border-bottom:1px solid var(--line)}
-.quick-title{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#aaa;margin:0 0 12px}
-.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.quick-link{display:flex;flex-direction:column;gap:7px;min-height:94px;justify-content:space-between;padding:15px;border:1px solid #343434;border-radius:10px;background:#101010;text-decoration:none;transition:border-color .18s,background .18s}
-.quick-link:hover,.quick-link:focus-visible{border-color:#eee;background:#171717;outline:none}
-.quick-link strong{font-size:12px;letter-spacing:.35px;text-transform:uppercase}
-.quick-link span{font-size:11px;color:#aaa;line-height:1.4}
-.quick-link .arrow{font-size:16px;color:#fff;align-self:flex-end}
-@media(max-width:760px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-link:last-child{grid-column:span 2}}
 
 
-</style>
 
-<style>
-/* Global resource search */
-.global-search-wrap{background:var(--panel,#111);border-bottom:1px solid var(--line,#333);padding:18px 0;position:relative;z-index:5}
-.global-search-inner{max-width:1100px;margin:auto;padding:0 20px}
-.global-search-label{display:block;font-weight:800;margin-bottom:8px;font-size:15px}
-.global-search-row{display:flex;gap:8px;align-items:stretch}
-#globalResourceSearch{width:100%;min-width:0;padding:15px 16px;border:1px solid #666;border-radius:12px;background:#080808;color:#fff;font:inherit;outline-offset:3px}
-#globalResourceSearch:focus{border-color:#fff;box-shadow:0 0 0 2px #555}
-#globalSearchClear{padding:0 16px;border:1px solid #666;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
-#globalSearchResults{max-width:1100px;margin:0 auto;padding:0 20px}
-.global-results-panel{padding:18px 0 6px}
-.global-results-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.global-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0 8px}
-.global-result-card{border:1px solid #444;border-radius:14px;padding:16px;background:rgba(127,127,127,.07)}
-.global-result-card h3{margin:0 0 8px;font-size:18px}.global-result-card p{margin:6px 0;line-height:1.5}.global-result-card a{overflow-wrap:anywhere}
-.global-search-hint{font-size:13px;opacity:.8;margin:8px 0 0}
-@media(max-width:520px){.global-search-inner,#globalSearchResults{padding-left:14px;padding-right:14px}#globalSearchClear{padding:0 12px}}
-</style>
 
-<style id="spatial-ui">
-/* ===== SPATIAL UI LAYER ===== */
-:root{--ink:#f4f6fb;--mute:#aeb7c9;--glass2:rgba(255,255,255,.1);--edge:rgba(255,255,255,.14);--ice:#e0d9cc;--lilac:#d0c5b3;--sh:0 1px 0 rgba(255,255,255,.2) inset,0 -1px 0 rgba(255,255,255,.03) inset,0 40px 70px -42px rgba(0,0,0,.95);--px:0;--py:0}
-html{background:#070709}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:transparent;color:var(--ink);-webkit-font-smoothing:antialiased}
-.space-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 50% -10%,#100f0d 0%,#070709 55%,#030304 100%)}
-.space-scene i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
-.space-scene .o1{width:46vmax;height:46vmax;left:-12vmax;top:-12vmax;background:radial-gradient(circle,rgba(208,197,179,.38),transparent 65%);transform:translate3d(calc(var(--px)*34px),calc(var(--py)*34px),0)}
-.space-scene .o2{width:42vmax;height:42vmax;right:-14vmax;top:20vh;background:radial-gradient(circle,rgba(185,167,255,.28),transparent 65%);transform:translate3d(calc(var(--px)*-52px),calc(var(--py)*-40px),0)}
-.space-scene .o3{width:38vmax;height:38vmax;left:28vw;bottom:-22vmax;background:radial-gradient(circle,rgba(120,230,210,.17),transparent 65%);transform:translate3d(calc(var(--px)*22px),calc(var(--py)*-22px),0)}
-.space-scene b{position:absolute;left:50%;top:34vh;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
-.space-scene .r1{width:min(130vmin,1200px);transform:translate(-50%,-50%) perspective(900px) rotateX(72deg) translate3d(calc(var(--px)*-16px),calc(var(--py)*-16px),0)}
-.space-scene .r2{width:min(88vmin,800px);border-color:rgba(224,217,204,.1);transform:translate(-50%,-50%) perspective(900px) rotateX(72deg) translate3d(calc(var(--px)*10px),calc(var(--py)*10px),0)}
 
-header{background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:14px 0 0}
-.navbar{min-height:60px;padding:0 10px 0 24px;border-radius:999px;background:rgba(14,14,16,.55);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);box-shadow:var(--sh);transition:background .3s}
-header.scrolled .navbar{background:rgba(8,8,10,.82)}
-.brand{font-size:17px;letter-spacing:.14em}
-.navlinks{gap:2px;font-size:12.5px;color:var(--mute)}
-.navlinks a{padding:9px 12px;border-radius:999px;transition:background .25s,color .25s}
-.navlinks a:hover{background:var(--glass2);color:#fff;text-decoration:none}
-.orbit-nav-link{background:linear-gradient(135deg,var(--ice),var(--lilac))!important;color:#07101f!important;padding:10px 16px!important;box-shadow:0 8px 30px -8px rgba(224,217,204,.8)}
-.menu-btn{background:var(--glass2);border-color:var(--edge);border-radius:999px;padding:9px 16px}
-
-.card,.card:hover,.callout,.quick-link,.quick-link:hover,.stat,details,.global-result-card,.global-result-project,.branch-finder{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.13),transparent 45%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--edge);border-radius:26px;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--sh);transition:transform .25s ease-out,border-color .3s,box-shadow .35s}
-.card,.quick-link{padding:24px}
-.card:hover,.quick-link:hover{border-color:rgba(255,255,255,.3);transform:perspective(900px) translateY(-6px) rotateX(calc(var(--ty,0)*1deg)) rotateY(calc(var(--tx,0)*1deg));box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 50px 80px -40px rgba(0,0,0,1),0 0 60px -30px rgba(224,217,204,.5)}
-.card h3{font-size:17px;letter-spacing:-.01em}.card p,.card li{color:var(--mute)}
-.card .tag,.eyebrow{background:rgba(224,217,204,.1);border:1px solid rgba(224,217,204,.25);color:#eeedec;border-radius:999px;padding:5px 12px}
-.card .meta{border-top-color:var(--edge)}
-.grid{gap:20px}.callout{padding:30px;border-radius:30px}
-.step{border-top:1px solid var(--edge)}
-details{border-radius:20px}
-
-.hero{border:0;padding:clamp(48px,8vw,110px) 0 36px}
-.hero .container{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(28px,5vw,76px);align-items:start;perspective:1400px}
-.hero .container>*{grid-column:1}
-.hero h1{font-size:clamp(44px,7.2vw,92px);letter-spacing:-.045em;line-height:1;background:linear-gradient(180deg,#fff 35%,#b9b9c6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
-.hero p{color:var(--mute)}
-.hero .space-tagline{letter-spacing:.22em!important;color:var(--ice)!important}
-.hero .callout{grid-column:2;grid-row:1/span 5;align-self:center;margin:0;padding:38px;border-radius:36px;position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*1deg)) rotateY(calc(var(--tx,0)*1deg));transition:transform .2s ease-out;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 70px 110px -50px #000,0 0 90px -40px rgba(224,217,204,.5)}
-.hero .callout::after{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:36px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(150deg,rgba(255,255,255,.05),transparent);transform:translateZ(-60px);z-index:-1}
-.hero .callout h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
-.hero .callout p{font-size:15px}
-.hero .stats{grid-column:2;grid-row:6;max-width:none;margin-top:26px;gap:12px}
-.hero .stat{padding:16px 18px;border-radius:20px}
-.hero .notice{grid-row:6}
-.btn{border-radius:999px;padding:13px 24px;font-size:13px;transition:transform .25s,box-shadow .3s}
-.btn:hover{opacity:1;transform:translateY(-2px)}
-.btn.primary{background:#fff;color:#06080f;border-color:#fff;box-shadow:0 12px 40px -12px rgba(224,217,204,.8)}
-.btn.secondary{background:var(--glass2);color:#fff;border-color:var(--edge);backdrop-filter:blur(16px)}
-
-.quick-access,.section{background:transparent;border:0}
-.section{padding:clamp(52px,7vw,96px) 0}
-.quick-title,.heading .kicker{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--ice)}
-.heading h2{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.04em;line-height:1.08;font-weight:700}
-.heading p{font-size:15px;color:var(--mute)}
-.quick-link{min-height:110px;border-radius:22px;padding:18px}
-.quick-link strong{text-transform:none;font-size:14px;letter-spacing:0}
-
-.global-search-wrap{background:transparent;border:0;padding:6px 0 0}
-.global-search-inner{width:min(1120px,92%);margin:18px auto 0;padding:18px 22px;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--edge);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--sh)}
-#globalResourceSearch,#branchSearch,.tools input,.tools select,.feedback-form input,.feedback-form select,.feedback-form textarea,.selector-row select{background:rgba(255,255,255,.06);border:1px solid var(--edge);border-radius:16px;color:#fff}
-#globalResourceSearch:focus,#branchSearch:focus,.tools input:focus,.feedback-form input:focus,.feedback-form select:focus,.feedback-form textarea:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(224,217,204,.18);outline:none}
-#globalSearchClear,.pill,.level-btn,.category-chip{background:rgba(255,255,255,.06);border:1px solid var(--edge);border-radius:999px;color:#eef2fb}
-.pill.active,.level-btn.active,.category-chip.active,.category-chip:hover{background:#fff;color:#06080f;border-color:#fff}
-
-footer{padding:40px 0 70px}
-.foot{padding:22px 28px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-
-:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-
-@media(max-width:900px){.hero .container{grid-template-columns:1fr}.hero .container>*,.hero .callout,.hero .stats,.hero .notice{grid-column:1;grid-row:auto}.hero .callout{margin-top:30px;transform:none}.hero .callout::after{display:none}}
-@media(max-width:600px){header{padding-top:10px}.navbar{border-radius:28px;padding:8px 12px 8px 20px}.navlinks{padding:8px 0 12px}.card,.callout{padding:20px}.hero .callout{padding:24px}}
-@media(prefers-reduced-motion:reduce){.space-scene i,.space-scene b{transform:none!important}.card:hover,.quick-link:hover,.btn:hover{transform:none}}
-</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23d0c5b3%27/%3E%3C/svg%3E">
-<style id="space-fx">
-#spaceFX{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.92}
-.sx-pre{opacity:0;transform:translateY(28px) scale(.98);filter:blur(6px)}
-.sx-in{opacity:1!important;transform:none!important;filter:none!important;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease!important}
-.voice-hit{outline:2px solid #e0d9cc;outline-offset:4px;animation:voiceHit 1.2s ease-in-out 2}
-@keyframes voiceHit{50%{box-shadow:0 0 0 8px rgba(220,211,197,.18),0 0 40px rgba(220,211,197,.45)}}
-@media(prefers-reduced-motion:reduce){.sx-pre{opacity:1;transform:none;filter:none}.voice-hit{animation:none}}
-</style>
-<style id="intro-css">
-body.intro-lock{overflow:hidden}
-#introFX{position:fixed;inset:0;z-index:100000;background:#000;color:#f4efe6;transition:opacity .9s ease,visibility .9s}
-#introFX.out{opacity:0;visibility:hidden;pointer-events:none}
-#introCanvas{position:absolute;inset:0;width:100%;height:100%}
-.intro-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:24px}
-.intro-title h2{font:700 clamp(36px,11vw,104px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:nowrap;letter-spacing:.42em;margin-right:-.42em;opacity:0;filter:blur(14px);transform:scale(1.14);color:#f4efe6;text-shadow:0 0 50px rgba(240,226,200,.45);transition:letter-spacing 2s cubic-bezier(.2,.8,.2,1),margin-right 2s cubic-bezier(.2,.8,.2,1),transform 2s cubic-bezier(.2,.8,.2,1),filter 1.6s ease,opacity 1.2s ease}
-.intro-title p{margin-top:20px;font-size:clamp(11px,3vw,17px);letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:#cdbfa5;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease .9s,transform 1.2s ease .9s}
-#introFX.title .intro-title h2{letter-spacing:.28em;margin-right:-.28em;opacity:1;filter:none;transform:none}
-#introFX.title .intro-title p{opacity:1;transform:none}
-.intro-skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#d9d2c4;border-radius:999px;padding:7px 14px;font:12px/1 inherit;letter-spacing:.08em;cursor:pointer;opacity:.7}
-.intro-sound{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#a9a294;animation:introPulse 2s ease-in-out infinite;pointer-events:none}
-.intro-sound.off{display:none}
-@keyframes introPulse{50%{opacity:.35}}
-</style>
-<noscript><style>#introFX{display:none}body.intro-lock{overflow:auto}</style></noscript>
+
+
+<noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+<link rel="stylesheet" href="assets/css/vision.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" as="image" href="assets/intro-earth.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/intro-clouds.webp" type="image/webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="THE SPACE · Resources from the galaxy">
+<meta property="og:description" content="Curated engineering resources, projects and opportunities, with ORBIT, your engineering guide.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"THE SPACE","description":"Curated engineering resources, practical projects and student opportunities."}</script>
 </head>
 <body class="intro-lock">
-<div id="introFX" role="dialog" aria-modal="true" aria-label="THE SPACE intro">
-  <canvas id="introCanvas" aria-hidden="true"></canvas>
+<div id="introFX" role="presentation" aria-hidden="true">
+  <img id="ixEarth" class="ix-layer" src="assets/intro-earth.webp" alt="" decoding="async" fetchpriority="high">
+  <img id="ixClouds" class="ix-layer" src="assets/intro-clouds.webp" alt="" decoding="async">
+  <div class="ix-fx ix-bloom"></div><div class="ix-fx ix-sweep"></div><div class="ix-fx ix-vig"></div><div class="ix-fx ix-scrim"></div>
   <div class="intro-title"><h2>THE SPACE</h2><p>Resources from the galaxy</p></div>
-  <button class="intro-skip" type="button">Skip</button>
-  <span class="intro-sound" aria-hidden="true">Tap for sound</span>
 </div>
-<script>setTimeout(function(){var e=document.getElementById('introFX');if(e){e.classList.add('out');document.body.classList.remove('intro-lock');}},14000);</script>
 <div class="space-scene" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><b class="r1"></b><b class="r2"></b></div>
 <canvas id="spaceFX" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
@@ -246,10 +66,10 @@ body.intro-lock{overflow:hidden}
   <button class="core-btn core-hero" id="heroCoreBtn" type="button" aria-label="Wake ORBIT"><canvas id="heroCore" aria-hidden="true"></canvas></button>
   <div class="hud" id="orbitHud" role="group" aria-label="ORBIT controls"><button class="hud-btn" id="hudVision" type="button" aria-pressed="false"><i></i><span>Neural Vision: OFF</span></button><button class="hud-btn" id="hudVoice" type="button" aria-pressed="false"><i></i><span>Neural Voice: OFF</span></button></div>
   <span class="eyebrow">Independent student initiative</span>
-  <p class="space-tagline" style="font-size:clamp(13px,2vw,16px);font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f7f7f7;margin-top:18px;">One space. More possibilities.</p>
+  <p class="st-a space-tagline">One space. More possibilities.</p>
   <h1>Learn with purpose.<br>Build with confidence.</h1>
   <p>A thoughtful starting point for engineering students to explore academics, learn from industry, build useful projects and discover opportunities. Learn at your own pace; build with care; let curiosity become capability.</p>
-  <div class="actions"><a class="btn primary" href="#academics">Explore academics</a><a class="btn secondary" href="#projects">Find a project</a><a class="btn secondary" href="ORBIT.html?welcome=1" style="border-color:#e0d9cc;color:#ede9e2">Ask ORBIT — Your Engineering Guide ↗</a></div>
+  <div class="actions"><a class="btn primary" href="#academics">Explore academics</a><a class="btn secondary" href="#projects">Find a project</a><a class="st-b btn secondary" href="ORBIT.html?welcome=1">Ask ORBIT — Your Engineering Guide ↗</a></div>
   <div class="callout"><h3>Knowledge grows when it is shared.</h3><p>Start where you are. Ask clear questions, verify what you learn, respect different perspectives, and turn ideas into work that can help someone in the real world.</p></div>
   <div class="stats"><div class="stat"><strong>01—08</strong><span>Semester directory structure</span></div><div class="stat"><strong>All branches</strong><span>Expandable resource directory</span></div><div class="stat"><strong>Learn by doing</strong><span>Projects and career preparation</span></div></div>
   <p class="notice">THE SPACE is an independent student project, not an official VTU or college website. Always check official sources for the latest syllabus, eligibility, deadlines and announcements.</p>
@@ -271,7 +91,7 @@ body.intro-lock{overflow:hidden}
 
 <section class="section" id="resource-safety">
  <div class="container">
-  <div class="callout"><h3>Our resource-safety promise</h3><p>THE SPACE prioritizes official university and government portals, recognized educational institutions, and first-party documentation from the organizations that maintain the tools. We avoid random download sites, link shorteners, pirated material, unofficial application forms, and links that ask for passwords or one-time codes.</p><p style="margin-top:10px"><strong>Stay safe:</strong> a trusted source can still change or be compromised, and a link being HTTPS does not prove that it is safe. Before registering, paying, downloading software, or applying for an opportunity, confirm the domain and details on the institution's or company's official website. Never pay an individual to secure an internship or job, and never share passwords or OTPs.</p><p style="margin-top:10px">We review the sources selected for this page, but cannot guarantee every external page will always be available, current, or risk-free. Report any suspicious or broken link through the feedback section.</p></div>
+  <div class="callout"><h3>Our resource-safety promise</h3><p>THE SPACE prioritizes official university and government portals, recognized educational institutions, and first-party documentation from the organizations that maintain the tools. We avoid random download sites, link shorteners, pirated material, unofficial application forms, and links that ask for passwords or one-time codes.</p><p class="mt10"><strong>Stay safe:</strong> a trusted source can still change or be compromised, and a link being HTTPS does not prove that it is safe. Before registering, paying, downloading software, or applying for an opportunity, confirm the domain and details on the institution's or company's official website. Never pay an individual to secure an internship or job, and never share passwords or OTPs.</p><p class="mt10">We review the sources selected for this page, but cannot guarantee every external page will always be available, current, or risk-free. Report any suspicious or broken link through the feedback section.</p></div>
  </div>
 </section>
 
@@ -326,7 +146,7 @@ body.intro-lock{overflow:hidden}
    <article class="card"><span class="tag">Programming & computing</span><h3>Programming, algorithms & AI</h3><p>Explore programming, algorithms, data analytics, computer systems and introductory AI topics to support projects across engineering disciplines.</p><a class="textlink" href="https://nptel.ac.in/courses" target="_blank" rel="noopener noreferrer">Find computing courses ↗</a><p class="meta">Start with prerequisites and beginner-level material where available.</p></article>
    <article class="card"><span class="tag">Research & broader perspective</span><h3>IISc Institute Lectures</h3><p>Explore public institute lectures to encounter research ideas and perspectives beyond regular course content. These talks are for curiosity and broader development, not necessarily structured beginner courses.</p><a class="textlink" href="https://www.iisc.ac.in/institute-lectures/" target="_blank" rel="noopener noreferrer">Browse IISc institute lectures ↗</a></article>
   </div>
-  <div class="callout"><h3>How to use video lectures well</h3><div class="steps"><div class="step"><strong>1. Pick one goal</strong><p>Choose a concept or skill you genuinely want to understand.</p></div><div class="step"><strong>2. Watch actively</strong><p>Pause, write notes and solve examples instead of only watching.</p></div><div class="step"><strong>3. Apply it</strong><p>Try a small problem, simulation, experiment or mini-project.</p></div><div class="step"><strong>4. Check the source</strong><p>Confirm the course, instructor, prerequisites and any fees on the official page.</p></div></div><p style="margin-top:12px">These resources are supplementary. Match official university documents to your own scheme and course code for exam preparation. THE SPACE does not host or claim ownership of third-party lectures.</p></div>
+  <div class="callout"><h3>How to use video lectures well</h3><div class="steps"><div class="step"><strong>1. Pick one goal</strong><p>Choose a concept or skill you genuinely want to understand.</p></div><div class="step"><strong>2. Watch actively</strong><p>Pause, write notes and solve examples instead of only watching.</p></div><div class="step"><strong>3. Apply it</strong><p>Try a small problem, simulation, experiment or mini-project.</p></div><div class="step"><strong>4. Check the source</strong><p>Confirm the course, instructor, prerequisites and any fees on the official page.</p></div></div><p class="mt12">These resources are supplementary. Match official university documents to your own scheme and course code for exam preparation. THE SPACE does not host or claim ownership of third-party lectures.</p></div>
  </div>
 </section>
 
@@ -359,7 +179,7 @@ body.intro-lock{overflow:hidden}
    <article class="card project-card" data-level="intermediate"><span class="tag">Intermediate · Sustainability / IoT</span><h3>Campus Resource-Waste Tracker</h3><p><strong>Real-world problem:</strong> Identify avoidable waste in classroom energy use, water use or recycling through simple, transparent observations.</p><ul><li><strong>Learn:</strong> Sensor logging, dashboards, data quality and sustainability metrics.</li><li><strong>Build:</strong> Start with a manual or simulated dataset, then add safe low-voltage sensors where approved.</li><li><strong>Improve:</strong> Show baseline versus later measurements and explain factors that may affect the comparison.</li></ul><div class="meta">Use approved data only; never connect student electronics directly to household mains wiring.</div></article>
    <article class="card project-card" data-level="advanced"><span class="tag">Advanced · AI / Trustworthy Software</span><h3>Source-Cited Engineering Study Assistant</h3><p><strong>Real-world problem:</strong> Help students search trusted notes and official documents while checking where answers came from.</p><ul><li><strong>Learn:</strong> Search, retrieval-augmented generation concepts, evaluation and interface design.</li><li><strong>Build:</strong> Search a small set of permitted documents and display clickable source references with each answer.</li><li><strong>Improve:</strong> Test incorrect-answer cases, add feedback and clearly say when the sources do not answer a question.</li></ul><div class="meta">Keep documents permissioned, protect user data and never present AI output as verified without checking the cited source.</div></article>
   </div>
-  <div class="callout"><h3>Choose a level that matches the work</h3><div class="steps"><div class="step"><strong>Beginner</strong><p>First project; guided steps; no prior project experience needed. Use a simulation, LED or simple webpage first.</p></div><div class="step"><strong>Intermediate</strong><p>Requires basic programming/electronics and combining multiple parts, tools or datasets.</p></div><div class="step"><strong>Advanced</strong><p>Requires several skills working together, testing, error handling and careful documentation.</p></div></div><p style="margin-top:12px">The level describes the minimum version shown here—not every possible extension. Each project should start with the smallest working prototype. If a component or skill is unfamiliar, use the beginner version or complete a prerequisite tutorial first.</p></div>
+  <div class="callout"><h3>Choose a level that matches the work</h3><div class="steps"><div class="step"><strong>Beginner</strong><p>First project; guided steps; no prior project experience needed. Use a simulation, LED or simple webpage first.</p></div><div class="step"><strong>Intermediate</strong><p>Requires basic programming/electronics and combining multiple parts, tools or datasets.</p></div><div class="step"><strong>Advanced</strong><p>Requires several skills working together, testing, error handling and careful documentation.</p></div></div><p class="mt12">The level describes the minimum version shown here—not every possible extension. Each project should start with the smallest working prototype. If a component or skill is unfamiliar, use the beginner version or complete a prerequisite tutorial first.</p></div>
   <div class="callout"><h3>Project method</h3><div class="steps"><div class="step"><strong>Define</strong><p>Write the problem and intended user.</p></div><div class="step"><strong>Design</strong><p>Draw a block diagram and choose safe components.</p></div><div class="step"><strong>Build</strong><p>Test one part at a time and keep records.</p></div><div class="step"><strong>Document</strong><p>Show results, limitations and your contribution.</p></div></div></div>
  </div>
 </section>
@@ -431,215 +251,15 @@ body.intro-lock{overflow:hidden}
 </main>
 
 <footer><div class="container foot"><div><strong>THE SPACE</strong><p>Your Space for Engineering Resources</p></div><p>Independent student project · Built for learning</p><p><strong>FOUNDER: JEEVAN</strong></p><a class="textlink" href="#home">Back to top ↑</a></div></footer>
-<script>
-(function(){
+<script src="assets/js/site-index-1.js"></script>
 
-  const menuBtn = document.getElementById('menuBtn');
-  const nav = document.getElementById('navlinks');
-  menuBtn.addEventListener('click', function(){
-    const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(open));
-  });
-  nav.querySelectorAll('a').forEach(function(link){
-    link.addEventListener('click', function(){
-      nav.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded','false');
-    });
-  });
-
-  const projectSearch = document.getElementById('projectSearch');
-  const projectCards = Array.from(document.querySelectorAll('.project-card'));
-  const projectCount = document.getElementById('projectCount');
-  const projectNoResults = document.getElementById('projectNoResults');
-  const levelButtons = Array.from(document.querySelectorAll('.level-btn'));
-  let selectedProjectLevel = 'all';
-  function filterProjects(){
-    const query = (projectSearch.value || '').toLowerCase().trim();
-    let shown = 0;
-    projectCards.forEach(function(card){
-      const matchesQuery = card.textContent.toLowerCase().includes(query);
-      const matchesLevel = selectedProjectLevel === 'all' || card.dataset.level === selectedProjectLevel;
-      const visible = matchesQuery && matchesLevel;
-      card.classList.toggle('hidden', !visible);
-      if(visible) shown++;
-    });
-    const label = selectedProjectLevel === 'all' ? 'all levels' : selectedProjectLevel.charAt(0).toUpperCase() + selectedProjectLevel.slice(1) + ' level';
-    projectCount.textContent = 'Showing ' + shown + ' project' + (shown === 1 ? '' : 's') + ' for ' + label + '.';
-    if (projectNoResults) projectNoResults.hidden = shown !== 0;
-  }
-  levelButtons.forEach(function(button){
-    button.addEventListener('click', function(){
-      selectedProjectLevel = button.dataset.level || 'all';
-      levelButtons.forEach(function(item){
-        const active = item === button;
-        item.classList.toggle('active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-      filterProjects();
-    });
-  });
-  projectSearch.addEventListener('input', filterProjects);
-  filterProjects();
-})();
-
-// Global search: full project cards are shown for project queries; resource cards retain readable summaries.
-(function(){
- const input=document.getElementById('globalResourceSearch');
- const clear=document.getElementById('globalSearchClear');
- const output=document.getElementById('globalSearchResults');
- if(!input||!output)return;
- const candidates=[...document.querySelectorAll('main article.card, main a.quick-link')].filter(el=>!el.closest('#globalSearchResults'));
- const entries=candidates.map(el=>({el,title:(el.querySelector('h3,h2,strong')?.textContent||el.textContent).trim().split('\n')[0].slice(0,150),text:el.innerText||el.textContent,links:[...el.querySelectorAll('a[href]')].map(a=>({label:a.textContent.trim()||a.href,href:a.href})),isProject:el.classList.contains('project-card'),level:el.dataset.level||'beginner'}));
- function safeURL(raw){try{const u=new URL(raw,location.href);return u.protocol==='https:'?u.href:null;}catch{return null;}}
- function appendFullProject(project,container){
-  const clone=project.el.cloneNode(true);clone.classList.remove('hidden');clone.classList.add('global-result-project');clone.removeAttribute('id');
-  clone.querySelectorAll('script,button,input,select,textarea').forEach(n=>n.remove());
-  clone.querySelectorAll('a[href]').forEach(a=>{const valid=safeURL(a.href);if(!valid){a.replaceWith(document.createTextNode(a.textContent));return;}a.href=valid;a.target='_blank';a.rel='noopener noreferrer';});
-  container.append(clone);
- }
- function render(){
-  const raw=input.value.trim(),q=raw.toLowerCase();output.innerHTML='';if(!q)return;
-  const terms=q.split(/\s+/).filter(Boolean);
-  const isProjectQuery=/^projects?$/.test(q)||q==='all projects'||q==='project ideas';
-  const matched=entries.filter(e=>{
-   if(isProjectQuery)return e.isProject;
-   const hay=(e.title+' '+e.text+' '+e.links.map(l=>l.label+' '+l.href).join(' ')).toLowerCase();
-   return terms.every(t=>hay.includes(t));
-  });
-  const panel=document.createElement('section');panel.className='global-results-panel';
-  const top=document.createElement('div');top.className='global-results-top';
-  const heading=document.createElement('h2');heading.textContent=matched.length?(isProjectQuery?'All THE SPACE projects':`Resources matching “${raw}”`):'No exact matches found';heading.style.margin='0';
-  const count=document.createElement('span');count.textContent=`${matched.length} result${matched.length===1?'':'s'}`;top.append(heading,count);panel.append(top);
-  if(!matched.length){const p=document.createElement('p');p.textContent='Try a broader keyword such as ECE, electronics, programming, projects, courses, careers, or internship. Search covers information already included on THE SPACE.';panel.append(p);}
-  else if(isProjectQuery){
-   const names={beginner:'Beginner projects',intermediate:'Intermediate projects',advanced:'Advanced projects'};
-   ['beginner','intermediate','advanced'].forEach(level=>{const group=matched.filter(e=>e.isProject&&e.level===level);if(!group.length)return;const h=document.createElement('h3');h.className='global-results-level';h.textContent=`${names[level]} · ${group.length}`;panel.append(h);const grid=document.createElement('div');grid.className='global-project-group';group.forEach(e=>appendFullProject(e,grid));panel.append(grid);});
-  } else {
-   const projectMatches=matched.filter(e=>e.isProject),otherMatches=matched.filter(e=>!e.isProject);
-   if(projectMatches.length){const h=document.createElement('h3');h.className='global-results-level';h.textContent=`Matching projects · ${projectMatches.length}`;panel.append(h);const grid=document.createElement('div');grid.className='global-project-group';projectMatches.forEach(e=>appendFullProject(e,grid));panel.append(grid);}
-   if(otherMatches.length){const h=document.createElement('h3');h.className='global-results-level';h.textContent=`Other resources · ${otherMatches.length}`;panel.append(h);const grid=document.createElement('div');grid.className='global-result-grid';otherMatches.slice(0,60).forEach(e=>{const card=document.createElement('article');card.className='global-result-card';const h=document.createElement('h3');h.textContent=e.title||'Resource';card.append(h);const desc=document.createElement('p');desc.textContent=(e.text||'').replace(/\s+/g,' ').trim().slice(0,520)+((e.text||'').length>520?'…':'');card.append(desc);const valid=e.links.map(l=>({...l,href:safeURL(l.href)})).filter(l=>l.href);valid.slice(0,5).forEach(l=>{const a=document.createElement('a');a.href=l.href;a.textContent=l.label+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.style.display='inline-block';a.style.margin='8px 10px 0 0';card.append(a);});if(!valid.length){const p=document.createElement('p');p.className='global-search-hint';p.textContent='Information card; no direct external link is attached.';card.append(p);}grid.append(card);});panel.append(grid);}
-  }
-  output.append(panel);
- }
- input.addEventListener('input',render);clear.addEventListener('click',()=>{input.value='';output.innerHTML='';input.focus();});input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';output.innerHTML='';}});
-})();
+<script src="assets/js/site-index-2.js"></script>
 
 
 
-</script>
-
-<script>
-(function(){
- var root=document.documentElement,hd=document.querySelector('header');
- addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>12)},{passive:true});
- if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- var raf=0,ev;
- addEventListener('pointermove',function(e){ev=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;
-  root.style.setProperty('--px',(ev.clientX/innerWidth-.5).toFixed(3));
-  root.style.setProperty('--py',(ev.clientY/innerHeight-.5).toFixed(3));
-  var t=ev.target.closest&&ev.target.closest('.card,.quick-link,.callout,.stat,.global-result-card');
-  if(!t)return;
-  var r=t.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height,k=t.matches('.hero .callout')?10:5;
-  t.style.setProperty('--mx',(x*100)+'%');t.style.setProperty('--my',(y*100)+'%');
-  t.style.setProperty('--tx',((x-.5)*k).toFixed(2));t.style.setProperty('--ty',((.5-y)*k).toFixed(2));
- })},{passive:true});
- document.addEventListener('pointerout',function(e){var t=e.target.closest&&e.target.closest('.card,.quick-link,.callout');
-  if(t&&!t.contains(e.relatedTarget)){t.style.removeProperty('--tx');t.style.removeProperty('--ty');}});
-})();
-</script>
 
 
-<style>
-#orbit-voice-transition{position:fixed;inset:0;z-index:99999;display:none;place-items:center;padding:28px;background:radial-gradient(circle at 50% 42%,rgba(13,89,164,.34),transparent 48%),rgba(2,8,18,.96);backdrop-filter:blur(18px);color:#f3f8ff;text-align:center}
-#orbit-voice-transition.active{display:grid;animation:oxFadeIn .3s ease}#orbit-voice-transition.leaving{opacity:0;transition:opacity .35s ease}@keyframes oxFadeIn{from{opacity:0}to{opacity:1}}
-#orbit-voice-transition .voice-card{width:min(560px,100%);padding:32px 22px;border:1px solid rgba(100,190,255,.32);border-radius:26px;background:linear-gradient(145deg,rgba(7,29,55,.96),rgba(3,12,27,.98));box-shadow:0 25px 90px rgba(0,0,0,.55),0 0 45px rgba(0,130,255,.14)}
-#orbit-voice-transition .voice-orb{width:90px;height:90px;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ede9e2,#beaf96 24%,#1d1912 62%,#010617 100%);border:1px solid rgba(224,217,204,.8);box-shadow:0 0 45px rgba(208,197,179,.5);animation:orbitTransitionSpin 5s linear infinite}
-#orbit-voice-transition.active.speaking .voice-orb{animation:orbitTransitionSpin 1.8s linear infinite}
-@keyframes orbitTransitionSpin{to{transform:rotate(360deg)}}
-#orbit-voice-transition .voice-line{font-size:clamp(25px,6vw,38px);font-weight:750;line-height:1.2;letter-spacing:-.035em}
-#orbit-voice-transition .voice-line span{transition:color .15s,text-shadow .15s;color:#a8a8b4}#orbit-voice-transition .voice-line span.active,#orbit-voice-transition .voice-line span.spoken{color:#fff}#orbit-voice-transition .voice-line span.active{color:#e0d9cc;text-shadow:0 0 18px rgba(71,216,255,.9)}
-#orbit-voice-transition .voice-note{margin-top:14px;color:#a8a8b4;font-size:12px;letter-spacing:.08em}
-</style>
-<style>
-/* ===== ORBIT showcase (homepage) ===== */
-.ox-orb{position:relative;width:var(--s,200px);height:var(--s,200px);aspect-ratio:1;flex:0 0 auto;border-radius:50%;display:block;text-decoration:none}
-.ox-orb .core{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f1ede7,#d0c5b3 22%,#1d1912 58%,#010617 100%);border:1px solid rgba(224,217,204,.7);box-shadow:0 0 60px rgba(208,197,179,.55),inset 0 0 40px rgba(224,217,204,.28);animation:oxSpin 14s linear infinite;will-change:transform}
-.ox-orb .core:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 25%,rgba(224,217,204,.55) 38%,transparent 52% 70%,rgba(208,197,179,.5) 84%,transparent);mix-blend-mode:screen;filter:blur(7px);opacity:.75;animation:oxSpin 6s linear infinite reverse}
-.ox-orb .ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#e0d9cc;border-right-color:rgba(208,197,179,.85);animation:oxSpin 4.2s linear infinite;will-change:transform}
-.ox-orb .ring.r2{inset:-7%;border-top-color:rgba(208,197,179,.7);border-right-color:transparent;border-bottom-color:rgba(224,217,204,.5);animation-duration:7s;animation-direction:reverse}
-.ox-orb .glow{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(208,197,179,.32),transparent 62%);animation:oxPulse 4s ease-in-out infinite}
-.ox-orb.paused *,.ox-orb.paused:after{animation-play-state:paused!important}
-@keyframes oxSpin{to{transform:rotate(360deg)}}
-@keyframes oxPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-.ox-hero-orb{display:none}
-@media(min-width:960px){.ox-hero-orb{display:block;position:absolute;right:9%;top:8px;--s:min(15vw,176px);z-index:2}.ox-hero-orb:hover .core{box-shadow:0 0 90px rgba(40,190,255,.75),inset 0 0 40px rgba(224,217,204,.4)}}
-.ox-section{position:relative;overflow:hidden}
-.ox-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
-.ox-stage{display:grid;place-items:center;padding:30px 0}
-.ox-copy h2{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.04em;margin:10px 0 14px;background:linear-gradient(180deg,#fff 35%,#b9b9c6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ox-copy>p{color:#b9c6dc;font-size:15px;line-height:1.7;max-width:56ch}
-.ox-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.ox-card{padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
-.ox-card:hover{transform:translateY(-3px);border-color:rgba(120,200,255,.5);box-shadow:0 18px 40px -20px rgba(208,197,179,.6)}
-.ox-card b{display:block;font-size:14px;margin-bottom:5px;color:#fff}
-.ox-card span{display:block;font-size:12.5px;line-height:1.55;color:#aeb9cf}
-.ox-ico{font-size:20px;display:block;margin-bottom:8px}
-.ox-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ox-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;font-size:13px;color:#15120d!important;background:linear-gradient(135deg,#e0d9cc,#e0d9cc);box-shadow:0 12px 36px rgba(216,207,191,.35);text-decoration:none;transition:transform .2s,box-shadow .2s}
-.ox-btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(216,207,191,.5)}
-.ox-note{font-size:11.5px;color:#a8a8b4}
-.ox-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.ox-reveal.in{opacity:1;transform:none}
-@media(max-width:820px){.ox-wrap{grid-template-columns:1fr}.ox-stage{order:-1;padding:10px 0 0}.ox-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.ox-orb *,.ox-orb:after{animation:none!important}.ox-reveal{opacity:1;transform:none;transition:none}}
-</style>
-<style id="sentinel">
-/* ===== SENTINEL identity: obsidian carbon · titanium borders · champagne core ===== */
-:root{--edge:rgba(255,255,255,.08)}
-.core-btn{display:block;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:50%}
-.core-btn canvas{display:block;width:100%;height:100%}
-.core-btn:focus-visible{outline:2px solid #e0d9cc;outline-offset:6px}
-.core-hero{width:min(58vw,210px);aspect-ratio:1;margin:0 auto 6px}
-.core-stage{width:min(80vw,340px);aspect-ratio:1}
-@media(min-width:960px){.core-hero{position:absolute;right:7%;top:-14px;width:min(21vw,250px);margin:0;z-index:2}}
-.hud{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;grid-column:1/-1}
-.hud-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#e6e6ea;font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background .2s,color .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:38px}
-.hud-btn i{width:8px;height:8px;border-radius:50%;background:#5b5b66;transition:background .2s,box-shadow .2s}
-.hud-btn[aria-pressed="true"]{border-color:rgba(208,197,179,.7);background:rgba(208,197,179,.12);color:#fff}
-.hud-btn[aria-pressed="true"] i{background:#d0c5b3;box-shadow:0 0 12px #d0c5b3}
-.hud-btn:hover{border-color:rgba(224,217,204,.6)}
-.ox-btn{background:linear-gradient(135deg,#d0c5b3,#e0d9cc)!important;color:#15120d!important;box-shadow:0 12px 36px rgba(208,197,179,.35)!important}
-.orbit-nav-link{background:linear-gradient(135deg,#d0c5b3,#e0d9cc)!important;color:#fff!important;box-shadow:0 0 24px rgba(208,197,179,.4)}
-.ox-card:hover{border-color:rgba(224,217,204,.5)!important;box-shadow:0 18px 40px -20px rgba(208,197,179,.55)!important}
-.ox-stage{padding:10px 0}
-.ow{opacity:.12;display:inline-block;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,color .15s,text-shadow .15s}
-.ow.rev{opacity:1;transform:none}
-#orbit-voice-transition .voice-card{background:linear-gradient(145deg,rgba(14,13,12,.97),rgba(5,5,7,.99))!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 25px 90px rgba(0,0,0,.7),0 0 55px rgba(208,197,179,.16)!important}
-#orbit-voice-transition .voice-core{display:block;width:min(64vw,230px);aspect-ratio:1;margin:0 auto 10px}
-#orbit-voice-transition .voice-line span{color:#fff}
-#orbit-voice-transition .voice-line span.active{color:#e0d9cc!important;text-shadow:0 0 18px rgba(208,197,179,.85)!important}
-.ov-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:100000;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:min(92vw,420px);padding:11px 16px;border-radius:14px;background:rgba(12,12,14,.95);border:1px solid rgba(224,217,204,.4);color:#fff;font:600 13px/1.4 system-ui,sans-serif;transition:opacity .25s,transform .25s;text-align:center}
-.ov-toast.show{opacity:1;transform:translate(-50%,0)}
-.orbit-fab-orb{background:radial-gradient(circle at 32% 25%,#f1ede7,#d0c5b3 24%,#1d1912 62%,#050102 100%)!important;border-color:rgba(224,217,204,.85)!important;box-shadow:0 0 0 4px rgba(208,197,179,.12),0 12px 36px rgba(208,197,179,.5),inset 0 0 18px rgba(224,217,204,.35)!important}
-.orbit-fab-orb:before{border-top-color:#e0d9cc!important;border-right-color:rgba(255,255,255,.7)!important}
-.orbit-fab-orb:after{border-top-color:rgba(255,255,255,.5)!important;border-bottom-color:rgba(224,217,204,.5)!important}
-@media(max-width:520px){.hud-btn{padding:8px 10px;font-size:9.5px;letter-spacing:.06em}}
-@media(prefers-reduced-motion:reduce){.ow{transition:none;opacity:1;transform:none}}
-</style>
-<style>
-.orbit-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;text-decoration:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.orbit-fab-label{padding:9px 14px;border-radius:999px;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:#e8f4ff;background:rgba(4,16,34,.88);border:1px solid rgba(110,190,255,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateX(8px);transition:.2s;pointer-events:none;white-space:nowrap}
-.orbit-fab:hover .orbit-fab-label,.orbit-fab:focus-visible .orbit-fab-label{opacity:1;transform:none}
-.orbit-fab-orb{position:relative;width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 32% 25%,#f1ede7,#d0c5b3 24%,#1d1912 62%,#010617 100%);border:1px solid rgba(224,217,204,.85);box-shadow:0 0 0 4px rgba(22,140,255,.12),0 12px 36px rgba(0,120,255,.5),inset 0 0 18px rgba(80,210,255,.35);animation:orbitFabSpin 9s linear infinite;transition:transform .2s}
-.orbit-fab-orb:before,.orbit-fab-orb:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid transparent;border-top-color:#e0d9cc;border-right-color:rgba(208,197,179,.85);animation:orbitFabSpin 3.4s linear infinite}
-.orbit-fab-orb:after{inset:-13px;border-top-color:rgba(208,197,179,.55);border-right-color:transparent;border-bottom-color:rgba(224,217,204,.4);animation-duration:5.6s;animation-direction:reverse}
-.orbit-fab:hover .orbit-fab-orb{transform:scale(1.07)}
-.orbit-fab:focus-visible{outline:2px solid #e0d9cc;outline-offset:8px;border-radius:999px}
-@keyframes orbitFabSpin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.orbit-fab-orb{width:52px;height:52px}}
-@media(prefers-reduced-motion:reduce){.orbit-fab-orb,.orbit-fab-orb:before,.orbit-fab-orb:after{animation:none}}
-@media print{.orbit-fab{display:none}}
-</style>
+
 <a class="orbit-fab" href="ORBIT.html?welcome=1" aria-label="Ask ORBIT, your engineering guide" title="Ask ORBIT"><span class="orbit-fab-label">Ask ORBIT</span><span class="orbit-fab-orb" aria-hidden="true"></span></a>
 <div class="ov-toast" id="orbitToast" role="status" aria-live="polite"></div>
 <div id="orbit-voice-transition" role="status" aria-live="polite"><div class="voice-card"><canvas class="voice-core" id="overlayCore" aria-hidden="true"></canvas><div class="voice-line" id="orbit-transition-text">Hello supreme, what are you looking for?</div><div class="voice-note">ORBIT · THE SPACE</div></div></div>
@@ -650,7 +270,7 @@ body.intro-lock{overflow:hidden}
 <script src="orbit-vision.js"></script>
 <script src="orbit-space.js"></script>
 <script src="orbit-home.js"></script>
-<script>(function(){var need=["OrbitCore","OrbitVoice","NeuralCore","OrbitVision"],miss=need.filter(function(n){return !window[n];});if(miss.length){var d=document.createElement("div");d.setAttribute("role","alert");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:100000;padding:14px;background:#1d1912;color:#fff;font:600 13px system-ui,sans-serif;text-align:center";d.textContent="ORBIT could not load: missing "+miss.join(", ")+". Upload every .js file to the repository root next to this page.";document.body.appendChild(d);}})();</script>
+<script src="assets/js/site-index-3.js"></script>
 
 </body>
 </html>
