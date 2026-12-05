@@ -18,20 +18,7 @@ window.OrbitVision=(function(){
     if(i&&m&&!r&&!p)return "peace"; if(i&&!m&&!r&&!p)return "point";
     return "none";
   }
-  function injectCss(){
-    if(document.getElementById("orbit-vision-css"))return;
-    var st=document.createElement("style"); st.id="orbit-vision-css";
-    st.textContent=".ov-hud{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(86px,calc(env(safe-area-inset-bottom) + 78px));z-index:9500;width:150px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(7,7,9,.9);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 24px rgba(208,197,179,.18);overflow:hidden;pointer-events:auto}"+
-      ".ov-hud canvas{display:block;width:150px;height:112px}"+
-      ".ov-top{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font:700 9px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e0d9cc}"+
-      ".ov-top button{border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:999px;width:22px;height:22px;font-size:11px;cursor:pointer}"+
-      ".ov-label{padding:0 8px 8px;font:600 10px/1.3 system-ui,sans-serif;color:#cfd3dc;min-height:22px}"+
-      ".ov-reticle{position:fixed;left:0;top:0;z-index:99998;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;border:2px solid #d0c5b3;box-shadow:0 0 18px rgba(208,197,179,.7),inset 0 0 12px rgba(208,197,179,.35);opacity:0;transition:opacity .15s;will-change:transform}"+
-      ".ov-reticle:before,.ov-reticle:after{content:'';position:absolute;background:#e0d9cc}.ov-reticle:before{left:50%;top:-8px;bottom:-8px;width:1px}.ov-reticle:after{top:50%;left:-8px;right:-8px;height:1px}"+
-      ".ov-reticle i{position:absolute;inset:-2px;border-radius:50%;border:3px solid transparent;border-top-color:#fff;transform:rotate(var(--p,0deg))}"+
-      ".orbit-hover{outline:2px solid #d0c5b3!important;outline-offset:3px;box-shadow:0 0 26px rgba(208,197,179,.45)!important}";
-    document.head.appendChild(st);
-  }
+  function injectCss(){ /* styles live in assets/css/vision.css (strict CSP blocks injected <style>) */ }
   function buildHud(){
     injectCss();
     var hud=document.createElement("div"); hud.className="ov-hud"; hud.setAttribute("role","status"); hud.setAttribute("aria-label","Neural vision hand tracker");
