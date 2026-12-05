@@ -3,7 +3,7 @@
 Your space for engineering resources, with ORBIT, the engineering guide.
 
 ## Files (repository root)
-`index.html`, `ORBIT.html`, `orbit-*.js`, `manifest.webmanifest`, `robots.txt`, `_headers`, `vercel.json`, `assets/` (css, js, images), `tests/`, `worker/`, `.github/`, `.gitignore`, `.env.example`, `.nojekyll`, `.well-known/security.txt`, `SECURITY.md`.
+`index.html`, `ORBIT.html`, `orbit-*.js`, `manifest.webmanifest`, `robots.txt`, `_headers`, `vercel.json`, the `.css`, `.js` and image files, `SECURITY.md`.
 If an `orbit-*.js` file is missing, ORBIT.html shows a banner naming it.
 
 ## How it connects (OrbitCore event bus)
